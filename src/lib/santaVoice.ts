@@ -1,3 +1,5 @@
+import { duckMusic } from './music'
+
 // Santa's voice. First tries the AI voice from /api/santa (deep and jolly).
 // If that fails, it falls back to the browser's built-in voice, so the button always works.
 
@@ -52,9 +54,14 @@ async function fetchSantaAudio(text: string): Promise<string> {
   }
 }
 
-export async function speakAsSanta(text: string, onEnd: () => void) {
+export async function speakAsSanta(text: string, whenDone: () => void) {
   stopSanta()
   cancelled = false
+  duckMusic(true)
+  const onEnd = () => {
+    duckMusic(false)
+    whenDone()
+  }
   try {
     const url = await fetchSantaAudio(text)
     if (cancelled) return
@@ -71,6 +78,7 @@ export async function speakAsSanta(text: string, onEnd: () => void) {
 
 export function stopSanta() {
   cancelled = true
+  duckMusic(false)
   if (current) {
     current.pause()
     current = null

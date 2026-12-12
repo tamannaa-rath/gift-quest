@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { QuestResult, Recipient, Screen, Stocking } from './types'
 import { askElves } from './lib/askElves'
 import { playSfx, setSfxEnabled } from './lib/sfx'
+import { setMusicEnabled, setMusicLevel } from './lib/music'
 import TitleScreen from './screens/TitleScreen'
 import QuestScreen from './screens/QuestScreen'
 import CouncilScreen from './screens/CouncilScreen'
@@ -52,7 +53,28 @@ function App() {
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
   }, [])
-  const [music, setMusic] = useState(false)
+  // Music starts off; the choice is remembered in this browser
+  const [music, setMusic] = useState(() => {
+    try {
+      return localStorage.getItem('music') === 'on'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    setMusicEnabled(music)
+    try {
+      localStorage.setItem('music', music ? 'on' : 'off')
+    } catch {
+      // storage blocked: the setting just won't be remembered
+    }
+  }, [music])
+
+  // Full volume on the title and stockings screens, quieter where people read
+  useEffect(() => {
+    setMusicLevel(screen === 'title' || screen === 'list' ? 'full' : 'low')
+  }, [screen])
   const [usedBackup, setUsedBackup] = useState(false)
   const [seenGifts, setSeenGifts] = useState<string[]>([])
 
