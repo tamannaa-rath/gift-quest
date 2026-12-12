@@ -77,7 +77,7 @@ function App() {
       )}
       {screen === 'thinking' && <LoadingScreen name={recipient.name} />}
       {screen === 'council' && result && (
-        <CouncilScreen result={result} onAskSanta={() => setScreen('verdict')} onReroll={startQuest} />
+        <CouncilScreen result={result} onAskSanta={() => setScreen('verdict')} onReroll={reroll} />
       )}
       {screen === 'verdict' && result && (
         <VerdictScreen
