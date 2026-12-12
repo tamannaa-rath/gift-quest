@@ -36,3 +36,10 @@ export type Stocking = {
   budget: number
   status: 'To buy' | 'Bought' | 'Wrapped'
 }
+
+export type SpriteKind = 'practical' | 'sentimental' | 'chaotic' | 'santa'
+
+export type Sound = {
+  sfx: boolean
+  toggleSfx: () => void
+}

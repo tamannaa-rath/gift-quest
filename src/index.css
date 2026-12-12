@@ -143,27 +143,63 @@ body {
   font-family: var(--font-body);
 }
 
-/* Game window with a gold inner border and notched pixel corners */
-.win {
-  background: #241C33;
-  color: #F6E7C8;
-  box-shadow:
-    0 -4px 0 0 #2B1B17, 0 4px 0 0 #2B1B17,
-    -4px 0 0 0 #2B1B17, 4px 0 0 0 #2B1B17,
-    inset 0 0 0 4px #C9963A;
-}
-
 /* Keeps sprites and the background sharp when scaled up */
 .pixel-img {
   image-rendering: pixelated;
 }
 
-.btn {
-  border: 2px solid currentColor;
-  padding: 8px 16px;
-  cursor: pointer;
+/* ---------- Gift Quest game styles (Phase 4) ----------
+   Inside @layer components so Tailwind classes like text-[#FFD24A] can override them. */
+@layer components {
+  .win {
+    background: #241C33;
+    color: #F6E7C8;
+    box-shadow:
+      0 -4px 0 0 #2B1B17, 0 4px 0 0 #2B1B17,
+      -4px 0 0 0 #2B1B17, 4px 0 0 0 #2B1B17,
+      inset 0 0 0 4px #C9963A;
+  }
+  .gbtn {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    box-shadow:
+      0 -4px 0 0 #2B1B17, 0 4px 0 0 #2B1B17,
+      -4px 0 0 0 #2B1B17, 4px 0 0 0 #2B1B17,
+      inset 0 -5px 0 0 rgba(0, 0, 0, 0.25);
+  }
+  .gbtn:active { transform: translateY(2px); }
+  .gbtn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .chip { font-size: 18px; padding: 8px 12px; min-height: 44px; }
+  .bubble, .mantel {
+    box-shadow:
+      0 -3px 0 0 #2B1B17, 0 3px 0 0 #2B1B17,
+      -3px 0 0 0 #2B1B17, 3px 0 0 0 #2B1B17;
+  }
+  .title-shadow {
+    text-shadow: 6px 6px 0 #2B1B17, -3px -3px 0 #2B1B17, 3px -3px 0 #2B1B17, -3px 3px 0 #2B1B17;
+  }
+  .small-shadow { text-shadow: 3px 3px 0 #2B1B17; }
+  .bg-room {
+    background: #1A1426 url(/bg/living-room-1920.png) center / cover no-repeat;
+    image-rendering: pixelated;
+  }
+  .bob { animation: bob 1.2s steps(2) infinite; }
+  .bob-fast { animation: bob 0.5s steps(2) infinite; }
+  .blink { animation: blink 1s steps(1) infinite; }
+  .sway { transform-origin: top center; animation: sway 2.4s steps(4) infinite; }
+  .spk {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #FFD24A;
+    animation: twinkle 1s steps(1) infinite;
+  }
 }
-.btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+
+input[type='range'] { accent-color: #FFD24A; }

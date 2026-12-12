@@ -21,10 +21,15 @@ function App() {
   const [recipient, setRecipient] = useState<Recipient>(EMPTY_RECIPIENT)
   const [result, setResult] = useState<QuestResult | null>(null)
   const [stockings, setStockings] = useState<Stocking[]>([])
+  const [sfx, setSfx] = useState(false)
+  const [music, setMusic] = useState(false)
   const [usedBackup, setUsedBackup] = useState(false)
   const [seenGifts, setSeenGifts] = useState<string[]>([])
 
-    // avoid = gift names already shown, so a reroll brings new ideas.
+  const sound = { sfx, toggleSfx: () => setSfx(!sfx) }
+
+  // Ask the AI elves. If anything fails, askElves returns the backup answer instead.
+  // avoid = gift names already shown, so a reroll brings new ideas.
   async function runQuest(avoid: string[]) {
     setScreen('thinking')
     const { result, fromBackup } = await askElves(recipient, avoid)
@@ -63,12 +68,19 @@ function App() {
   }
 
   return (
-    <main className="min-h-svh p-6">
+    <div className="bg-room min-h-svh text-[#F6E7C8]">
       {screen === 'title' && (
-        <TitleScreen onStart={() => setScreen('quest')} onList={() => setScreen('list')} />
+        <TitleScreen
+          {...sound}
+          music={music}
+          toggleMusic={() => setMusic(!music)}
+          onStart={() => setScreen('quest')}
+          onList={() => setScreen('list')}
+        />
       )}
       {screen === 'quest' && (
         <QuestScreen
+          {...sound}
           recipient={recipient}
           setRecipient={setRecipient}
           onStart={startQuest}
@@ -77,10 +89,17 @@ function App() {
       )}
       {screen === 'thinking' && <LoadingScreen name={recipient.name} />}
       {screen === 'council' && result && (
-        <CouncilScreen result={result} onAskSanta={() => setScreen('verdict')} onReroll={reroll} />
+        <CouncilScreen
+          {...sound}
+          recipient={recipient}
+          result={result}
+          onAskSanta={() => setScreen('verdict')}
+          onReroll={reroll}
+        />
       )}
       {screen === 'verdict' && result && (
         <VerdictScreen
+          {...sound}
           recipient={recipient}
           result={result}
           onSave={saveStocking}
@@ -89,12 +108,14 @@ function App() {
         />
       )}
       {screen === 'list' && (
-        <StockingsScreen stockings={stockings} onNew={newQuest} onHome={() => setScreen('title')} />
+        <StockingsScreen {...sound} stockings={stockings} onNew={newQuest} onHome={() => setScreen('title')} />
       )}
       {usedBackup && screen === 'council' && (
-        <p className="fixed bottom-2 left-2 text-sm">Offline elves: showing a saved debate</p>
+        <p className="fixed bottom-2 left-2 bg-[#2B1B17]/80 px-2 py-1 text-sm text-[#D9CDEB]">
+          Offline elves: showing a saved debate
+        </p>
       )}
-    </main>
+    </div>
   )
 }
 
