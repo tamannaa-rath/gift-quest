@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { QuestResult, Recipient, Sound } from '../types'
 import SoundToggle from '../components/SoundToggle'
 import { playSfx } from '../lib/sfx'
+import { canSpeak, speakAsSanta, stopSanta } from '../lib/santaVoice'
 import Sprite from '../components/Sprite'
 import { GiftIcon } from '../components/Icons'
 
@@ -14,7 +15,20 @@ type Props = Sound & {
 }
 
 function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onNew }: Props) {
-  const [reading, setReading] = useState(false) // Phase 5 makes this speak out loud
+  const [reading, setReading] = useState(false)
+
+  // Stop Santa talking if we leave this screen
+  useEffect(() => stopSanta, [])
+
+  function toggleVoice() {
+    if (reading) {
+      stopSanta()
+      setReading(false)
+    } else {
+      setReading(true)
+      speakAsSanta(result.santa.reason, () => setReading(false))
+    }
+  }
 
   // Victory jingle when the screen opens
   useEffect(() => {
@@ -71,7 +85,9 @@ function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onN
           <button
             className="gbtn min-h-11 self-start bg-[#FFD24A] px-3.5 py-2 text-lg font-bold text-[#2B1B17]"
             aria-pressed={reading}
-            onClick={() => setReading(!reading)}
+            onClick={toggleVoice}
+            disabled={!canSpeak}
+            title={canSpeak ? undefined : 'This browser cannot read text aloud'}
           >
             {reading ? '■ Stop' : '♪ Hear Santa'}
           </button>
