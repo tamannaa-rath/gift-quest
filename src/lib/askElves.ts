@@ -20,7 +20,11 @@ function isQuestResult(x: unknown): x is QuestResult {
 }
 
 // Asks the server for gifts + debate. Never throws: falls back to the backup answer.
-export async function askElves(recipient: Recipient): Promise<{ result: QuestResult; fromBackup: boolean }> {
+// avoid = gift names already shown, so a reroll brings new ideas.
+export async function askElves(
+  recipient: Recipient,
+  avoid: string[] = [],
+): Promise<{ result: QuestResult; fromBackup: boolean }> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 30000) // give up after 30 seconds
 
@@ -28,7 +32,7 @@ export async function askElves(recipient: Recipient): Promise<{ result: QuestRes
     const res = await fetch('/api/elves', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(recipient),
+      body: JSON.stringify({ ...recipient, avoid }),
       signal: controller.signal,
     })
     if (!res.ok) throw new Error(`Server replied ${res.status}`)

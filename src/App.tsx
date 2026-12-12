@@ -22,14 +22,24 @@ function App() {
   const [result, setResult] = useState<QuestResult | null>(null)
   const [stockings, setStockings] = useState<Stocking[]>([])
   const [usedBackup, setUsedBackup] = useState(false)
+  const [seenGifts, setSeenGifts] = useState<string[]>([])
 
-  // Ask the AI elves. If anything fails, askElves returns the backup answer instead.
-  async function startQuest() {
+    // avoid = gift names already shown, so a reroll brings new ideas.
+  async function runQuest(avoid: string[]) {
     setScreen('thinking')
-    const { result, fromBackup } = await askElves(recipient)
+    const { result, fromBackup } = await askElves(recipient, avoid)
     setResult(result)
     setUsedBackup(fromBackup)
+    setSeenGifts([...avoid, ...result.gifts.map((g) => g.name)])
     setScreen('council')
+  }
+
+  function startQuest() {
+    void runQuest([])
+  }
+
+  function reroll() {
+    void runQuest(seenGifts)
   }
 
   function saveStocking() {
