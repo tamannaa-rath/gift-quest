@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { QuestResult, Recipient, Screen, Stocking } from './types'
 import { askElves } from './lib/askElves'
+import { playSfx, setSfxEnabled } from './lib/sfx'
 import TitleScreen from './screens/TitleScreen'
 import QuestScreen from './screens/QuestScreen'
 import CouncilScreen from './screens/CouncilScreen'
@@ -25,12 +26,44 @@ function App() {
   const [recipient, setRecipient] = useState<Recipient>(EMPTY_RECIPIENT)
   const [result, setResult] = useState<QuestResult | null>(null)
   const [stockings, setStockings] = useState<Stocking[]>([])
-  const [sfx, setSfx] = useState(false)
+  // Sound effects start off; the choice is remembered in this browser
+  const [sfx, setSfx] = useState(() => {
+    try {
+      return localStorage.getItem('sfx') === 'on'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    setSfxEnabled(sfx)
+    try {
+      localStorage.setItem('sfx', sfx ? 'on' : 'off')
+    } catch {
+      // storage blocked: the setting just won't be remembered
+    }
+  }, [sfx])
+
+  // A soft click whenever any button is pressed
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      if (e.target instanceof Element && e.target.closest('button')) playSfx('click', { volume: 0.35 })
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [])
   const [music, setMusic] = useState(false)
   const [usedBackup, setUsedBackup] = useState(false)
   const [seenGifts, setSeenGifts] = useState<string[]>([])
 
-  const sound = { sfx, toggleSfx: () => setSfx(!sfx) }
+  const sound = {
+    sfx,
+    toggleSfx: () => {
+      setSfxEnabled(!sfx)
+      if (!sfx) playSfx('select') // a little chime to confirm sound is on
+      setSfx(!sfx)
+    },
+  }
 
   // Ask the AI elves. If anything fails, askElves returns the backup answer instead.
   // avoid = gift names already shown, so a reroll brings new ideas.
@@ -61,6 +94,7 @@ function App() {
       budget: recipient.budget,
       status: 'To buy',
     }
+    playSfx('select')
     setStockings([...stockings, stocking])
     setScreen('list')
   }
@@ -113,7 +147,7 @@ function App() {
           recipient={recipient}
           result={result}
           onSave={saveStocking}
-          onAgain={() => setScreen('council')}
+          onAgain={reroll}
           onNew={newQuest}
         />
       )}

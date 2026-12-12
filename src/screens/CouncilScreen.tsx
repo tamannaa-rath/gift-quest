@@ -3,9 +3,12 @@ import type { Elf, QuestResult, Recipient, Sound, SpriteKind } from '../types'
 import SoundToggle from '../components/SoundToggle'
 import Sprite from '../components/Sprite'
 import { CoinIcon, GiftIcon } from '../components/Icons'
+import { playSfx } from '../lib/sfx'
 
 const ELVES: Elf[] = ['Practical', 'Sentimental', 'Chaotic']
 const ELF_COLOR: Record<Elf, string> = { Practical: '#3E7D4F', Sentimental: '#C8475A', Chaotic: '#7E4FB3' }
+// Each elf's blip has its own pitch
+const ELF_PITCH: Record<Elf, number> = { Practical: 1, Sentimental: 1.25, Chaotic: 1.6 }
 const GIFT_COLORS = ['#2F6B4F', '#C8323A', '#C8475A', '#7E4FB3']
 
 // Where each elf's bubble sits, so the side elves' bubbles lean toward the middle
@@ -37,6 +40,11 @@ function CouncilScreen({ sfx, toggleSfx, recipient, result, onAskSanta, onReroll
   // Conviction grows each time an elf speaks (max 10 blocks)
   const spoken = result.debate.slice(0, index + 1)
   const conviction = (elf: Elf) => Math.min(10, 3 + 2 * spoken.filter((l) => l.elf === elf).length)
+
+  // A blip each time a new elf line appears
+  useEffect(() => {
+    playSfx('blip', { rate: ELF_PITCH[line.elf], volume: 0.4 })
+  }, [index, line.elf])
 
   // Enter, Space or → shows the next line, like a game
   useEffect(() => {

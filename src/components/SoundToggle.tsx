@@ -4,7 +4,7 @@ type Props = {
   label?: string
 }
 
-function SoundToggle({ on, onToggle, label = '♪ Keys' }: Props) {
+function SoundToggle({ on, onToggle, label = '♪ SFX' }: Props) {
   return (
     <button
       className="gbtn min-h-11 bg-[#F6E7C8] px-3.5 py-2 text-lg text-[#2B1B17]"

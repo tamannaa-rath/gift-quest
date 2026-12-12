@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { QuestResult, Recipient, Sound } from '../types'
 import SoundToggle from '../components/SoundToggle'
+import { playSfx } from '../lib/sfx'
 import Sprite from '../components/Sprite'
 import { GiftIcon } from '../components/Icons'
 
@@ -14,6 +15,11 @@ type Props = Sound & {
 
 function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onNew }: Props) {
   const [reading, setReading] = useState(false) // Phase 5 makes this speak out loud
+
+  // Victory jingle when the screen opens
+  useEffect(() => {
+    playSfx('complete', { volume: 0.45 })
+  }, [])
   const picked = result.gifts.find((g) => g.name === result.santa.pick)
   const price = picked ? picked.price : 0
   const left = recipient.budget - price
@@ -74,7 +80,7 @@ function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onN
           <button className={`${command} bg-[#C8323A] text-[#FFF8E7]`} onClick={onSave}>
             Put in stocking ▶
           </button>
-          <button className={`${command} bg-[#F6E7C8] text-[#2B1B17]`} onClick={onAgain} title="Watch the elves argue again">
+          <button className={`${command} bg-[#F6E7C8] text-[#2B1B17]`} onClick={onAgain} title="The elves find brand-new gift ideas">
             Rematch!
           </button>
           <button className={`${command} bg-[#F6E7C8] text-[#2B1B17]`} onClick={onNew}>
