@@ -24,8 +24,7 @@ function StockingsScreen({ sfx, toggleSfx, stockings, onNew, onHome }: Props) {
   const budget = stockings.reduce((sum, s) => sum + s.budget, 0)
 
   return (
-    <div className="relative flex min-h-svh flex-col">
-      <div className="absolute inset-0 bg-[#1A1426]/60" aria-hidden="true" />
+    <div className="relative flex h-full flex-col">
 
       <header className="relative flex flex-wrap items-center justify-between gap-4 px-7 py-5">
         <button className="win font-pixel cursor-pointer px-4 py-3 text-xs text-[#FFD24A]" onClick={onHome}>

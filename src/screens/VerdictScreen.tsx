@@ -18,11 +18,10 @@ function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onN
   const price = picked ? picked.price : 0
   const left = recipient.budget - price
 
-  const command = 'cursor-pointer text-left text-[22px] text-[#FFF8E7]'
+  const command = 'gbtn min-h-12 w-full px-4 py-2.5 text-center text-xl'
 
   return (
-    <div className="relative flex min-h-svh flex-col">
-      <div className="absolute inset-0 bg-[#1A1426]/40" aria-hidden="true" />
+    <div className="relative flex h-full flex-col">
       <span className="spk left-[22%] top-[18%]" aria-hidden="true" />
       <span className="spk left-[74%] top-[14%] [animation-delay:.3s]" aria-hidden="true" />
       <span className="spk left-[64%] top-[44%] [animation-delay:.6s]" aria-hidden="true" />
@@ -71,14 +70,14 @@ function VerdictScreen({ sfx, toggleSfx, recipient, result, onSave, onAgain, onN
             {reading ? '■ Stop' : '♪ Hear Santa'}
           </button>
         </div>
-        <nav className="win flex flex-[1_1_240px] flex-col gap-2.5 px-5 py-4" aria-label="Commands">
-          <button className={command} onClick={onSave}>
-            <span className="text-[#FFD24A]">▶</span> Put in stocking
+        <nav className="win flex flex-[1_1_240px] flex-col justify-center gap-4 px-5 py-5" aria-label="Commands">
+          <button className={`${command} bg-[#C8323A] text-[#FFF8E7]`} onClick={onSave}>
+            Put in stocking ▶
           </button>
-          <button className={`${command} pl-6`} onClick={onAgain}>
-            Ask the council again
+          <button className={`${command} bg-[#F6E7C8] text-[#2B1B17]`} onClick={onAgain} title="Watch the elves argue again">
+            Rematch!
           </button>
-          <button className={`${command} pl-6`} onClick={onNew}>
+          <button className={`${command} bg-[#F6E7C8] text-[#2B1B17]`} onClick={onNew}>
             New quest
           </button>
         </nav>

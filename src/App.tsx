@@ -7,6 +7,10 @@ import CouncilScreen from './screens/CouncilScreen'
 import VerdictScreen from './screens/VerdictScreen'
 import StockingsScreen from './screens/StockingsScreen'
 import LoadingScreen from './screens/LoadingScreen'
+import Stage from './components/Stage'
+
+// How much to darken the room behind each screen (covers the whole window)
+const DIM: Record<Screen, number> = { title: 0, quest: 0.6, thinking: 0.6, council: 0, verdict: 0.4, list: 0.6 }
 
 const EMPTY_RECIPIENT: Recipient = {
   name: '',
@@ -68,7 +72,13 @@ function App() {
   }
 
   return (
-    <div className="bg-room min-h-svh text-[#F6E7C8]">
+    <div className="bg-room h-svh overflow-hidden text-[#F6E7C8]">
+      <div
+        className="pointer-events-none fixed inset-0 bg-[#1A1426] transition-opacity duration-300"
+        style={{ opacity: DIM[screen] }}
+        aria-hidden="true"
+      />
+      <Stage>
       {screen === 'title' && (
         <TitleScreen
           {...sound}
@@ -115,6 +125,7 @@ function App() {
           Offline elves: showing a saved debate
         </p>
       )}
+      </Stage>
     </div>
   )
 }

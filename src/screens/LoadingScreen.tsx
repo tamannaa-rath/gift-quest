@@ -2,8 +2,7 @@ import Sprite from '../components/Sprite'
 
 function LoadingScreen({ name }: { name: string }) {
   return (
-    <div className="relative flex min-h-svh items-center justify-center px-6">
-      <div className="absolute inset-0 bg-[#1A1426]/60" aria-hidden="true" />
+    <div className="relative flex h-full items-center justify-center px-6">
       <div className="win relative flex flex-col items-center gap-6 px-10 py-8 text-center" role="status">
         <div className="flex items-end gap-6">
           <Sprite kind="practical" scale={6} className="bob-fast" />
