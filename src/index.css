@@ -157,3 +157,13 @@ body {
 .pixel-img {
   image-rendering: pixelated;
 }
+
+.btn {
+  border: 2px solid currentColor;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
