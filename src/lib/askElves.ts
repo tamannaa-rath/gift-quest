@@ -1,0 +1,44 @@
+import type { QuestResult, Recipient } from '../types'
+import { BACKUP_RESULT } from '../data/backup'
+
+const ELVES = ['Practical', 'Sentimental', 'Chaotic']
+
+// Double-check the server's answer before the screens use it
+function isQuestResult(x: unknown): x is QuestResult {
+  if (!x || typeof x !== 'object') return false
+  const r = x as QuestResult
+  return (
+    Array.isArray(r.gifts) &&
+    r.gifts.length > 0 &&
+    r.gifts.every((g) => typeof g.name === 'string' && typeof g.price === 'number') &&
+    Array.isArray(r.debate) &&
+    r.debate.length > 0 &&
+    r.debate.every((d) => ELVES.includes(d.elf) && typeof d.line === 'string') &&
+    typeof r.santa?.pick === 'string' &&
+    typeof r.santa?.reason === 'string'
+  )
+}
+
+// Asks the server for gifts + debate. Never throws: falls back to the backup answer.
+export async function askElves(recipient: Recipient): Promise<{ result: QuestResult; fromBackup: boolean }> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 30000) // give up after 30 seconds
+
+  try {
+    const res = await fetch('/api/elves', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(recipient),
+      signal: controller.signal,
+    })
+    if (!res.ok) throw new Error(`Server replied ${res.status}`)
+    const data: unknown = await res.json()
+    if (!isQuestResult(data)) throw new Error('Reply had the wrong shape')
+    return { result: data, fromBackup: false }
+  } catch (err) {
+    console.warn('The elves failed, using the backup answer:', err)
+    return { result: BACKUP_RESULT, fromBackup: true }
+  } finally {
+    clearTimeout(timer)
+  }
+}

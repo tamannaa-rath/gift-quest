@@ -1,4 +1,4 @@
-export type Screen = 'title' | 'quest' | 'council' | 'verdict' | 'list'
+export type Screen = 'title' | 'quest' | 'thinking' | 'council' | 'verdict' | 'list'
 
 export type Vibe = 'nice' | 'naughty'
 

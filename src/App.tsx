@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { QuestResult, Recipient, Screen, Stocking } from './types'
-import { BACKUP_RESULT } from './data/backup'
+import { askElves } from './lib/askElves'
 import TitleScreen from './screens/TitleScreen'
 import QuestScreen from './screens/QuestScreen'
 import CouncilScreen from './screens/CouncilScreen'
 import VerdictScreen from './screens/VerdictScreen'
 import StockingsScreen from './screens/StockingsScreen'
+import LoadingScreen from './screens/LoadingScreen'
 
 const EMPTY_RECIPIENT: Recipient = {
   name: '',
@@ -20,10 +21,14 @@ function App() {
   const [recipient, setRecipient] = useState<Recipient>(EMPTY_RECIPIENT)
   const [result, setResult] = useState<QuestResult | null>(null)
   const [stockings, setStockings] = useState<Stocking[]>([])
+  const [usedBackup, setUsedBackup] = useState(false)
 
-  // Phase 3 replaces this with the real AI call
-  function startQuest() {
-    setResult(BACKUP_RESULT)
+  // Ask the AI elves. If anything fails, askElves returns the backup answer instead.
+  async function startQuest() {
+    setScreen('thinking')
+    const { result, fromBackup } = await askElves(recipient)
+    setResult(result)
+    setUsedBackup(fromBackup)
     setScreen('council')
   }
 
@@ -60,6 +65,7 @@ function App() {
           onBack={() => setScreen('title')}
         />
       )}
+      {screen === 'thinking' && <LoadingScreen name={recipient.name} />}
       {screen === 'council' && result && (
         <CouncilScreen result={result} onAskSanta={() => setScreen('verdict')} onReroll={startQuest} />
       )}
@@ -74,6 +80,9 @@ function App() {
       )}
       {screen === 'list' && (
         <StockingsScreen stockings={stockings} onNew={newQuest} onHome={() => setScreen('title')} />
+      )}
+      {usedBackup && screen === 'council' && (
+        <p className="fixed bottom-2 left-2 text-sm">Offline elves: showing a saved debate</p>
       )}
     </main>
   )
