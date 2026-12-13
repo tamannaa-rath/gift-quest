@@ -27,8 +27,17 @@ export async function askElves(
   recipient: Recipient,
   avoid: string[] = [],
 ): Promise<{ result: QuestResult; fromBackup: boolean }> {
+  // No internet at all? Go straight to the offline recommender, no waiting.
+  if (!navigator.onLine) {
+    console.warn('Offline: using the offline recommender')
+    return offlineAnswer(recipient, avoid)
+  }
+
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 30000) // give up after 30 seconds
+  const timer = setTimeout(() => controller.abort(), 20000) // give up after 20 seconds
+  // If the Wi-Fi drops while we're waiting, stop waiting straight away
+  const onOffline = () => controller.abort()
+  window.addEventListener('offline', onOffline)
 
   try {
     const res = await fetch('/api/elves', {
@@ -43,12 +52,17 @@ export async function askElves(
     return { result: data, fromBackup: false }
   } catch (err) {
     console.warn('The AI elves failed, using the offline recommender:', err)
-    try {
-      return { result: recommend(recipient, avoid), fromBackup: true }
-    } catch {
-      return { result: BACKUP_RESULT, fromBackup: true }
-    }
+    return offlineAnswer(recipient, avoid)
   } finally {
     clearTimeout(timer)
+    window.removeEventListener('offline', onOffline)
+  }
+}
+
+function offlineAnswer(recipient: Recipient, avoid: string[]) {
+  try {
+    return { result: recommend(recipient, avoid), fromBackup: true }
+  } catch {
+    return { result: BACKUP_RESULT, fromBackup: true }
   }
 }
