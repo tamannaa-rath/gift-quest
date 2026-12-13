@@ -3,6 +3,7 @@ import type { QuestResult, Recipient, Screen, Stocking } from './types'
 import { askElves } from './lib/askElves'
 import { playSfx, setSfxEnabled } from './lib/sfx'
 import { setMusicEnabled, setMusicLevel } from './lib/music'
+import { loadStockings, saveStockings } from './lib/stockingsStore'
 import TitleScreen from './screens/TitleScreen'
 import QuestScreen from './screens/QuestScreen'
 import CouncilScreen from './screens/CouncilScreen'
@@ -26,7 +27,12 @@ function App() {
   const [screen, setScreen] = useState<Screen>('title')
   const [recipient, setRecipient] = useState<Recipient>(EMPTY_RECIPIENT)
   const [result, setResult] = useState<QuestResult | null>(null)
-  const [stockings, setStockings] = useState<Stocking[]>([])
+  // Saved gifts are loaded from this browser, and saved again whenever they change
+const [stockings, setStockings] = useState<Stocking[]>(loadStockings)
+
+  useEffect(() => {
+    saveStockings(stockings)
+  }, [stockings])
   // Sound effects start off; the choice is remembered in this browser
   const [sfx, setSfx] = useState(() => {
     try {
