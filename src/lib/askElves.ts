@@ -1,5 +1,6 @@
 import type { QuestResult, Recipient } from '../types'
 import { BACKUP_RESULT } from '../data/backup'
+import { recommend } from './recommender'
 
 const ELVES = ['Practical', 'Sentimental', 'Chaotic']
 
@@ -19,7 +20,8 @@ function isQuestResult(x: unknown): x is QuestResult {
   )
 }
 
-// Asks the server for gifts + debate. Never throws: falls back to the backup answer.
+// Asks the server for gifts + debate. Never throws: if the AI fails, the offline
+// recommender picks gifts from the workshop catalogue using the interview answers.
 // avoid = gift names already shown, so a reroll brings new ideas.
 export async function askElves(
   recipient: Recipient,
@@ -40,8 +42,12 @@ export async function askElves(
     if (!isQuestResult(data)) throw new Error('Reply had the wrong shape')
     return { result: data, fromBackup: false }
   } catch (err) {
-    console.warn('The elves failed, using the backup answer:', err)
-    return { result: BACKUP_RESULT, fromBackup: true }
+    console.warn('The AI elves failed, using the offline recommender:', err)
+    try {
+      return { result: recommend(recipient, avoid), fromBackup: true }
+    } catch {
+      return { result: BACKUP_RESULT, fromBackup: true }
+    }
   } finally {
     clearTimeout(timer)
   }

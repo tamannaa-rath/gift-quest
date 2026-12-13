@@ -28,7 +28,7 @@ function App() {
   const [recipient, setRecipient] = useState<Recipient>(EMPTY_RECIPIENT)
   const [result, setResult] = useState<QuestResult | null>(null)
   // Saved gifts are loaded from this browser, and saved again whenever they change
-const [stockings, setStockings] = useState<Stocking[]>(loadStockings)
+  const [stockings, setStockings] = useState<Stocking[]>(loadStockings)
 
   useEffect(() => {
     saveStockings(stockings)
@@ -184,7 +184,7 @@ const [stockings, setStockings] = useState<Stocking[]>(loadStockings)
       )}
       {usedBackup && screen === 'council' && (
         <p className="fixed bottom-2 left-2 bg-[#2B1B17]/80 px-2 py-1 text-sm text-[#D9CDEB]">
-          Offline elves: showing a saved debate
+          Workshop elves (offline mode)
         </p>
       )}
       </Stage>
