@@ -12,7 +12,7 @@ function LoadingScreen({ name }: { name: string }) {
         <h1 className="font-pixel text-base leading-relaxed text-[#FFD24A]">
           THE ELVES ARE THINKING<span className="blink">...</span>
         </h1>
-        <p className="text-xl">Searching the workshop for {name || 'your'} perfect gift</p>
+        <p className="text-xl">Searching the workshop for {name ? name + "'s" : "your"} perfect gift</p>
       </div>
     </div>
   )
