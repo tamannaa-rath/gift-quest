@@ -4,9 +4,9 @@
 
 A cozy pixel-art Christmas game that finds the right gift for anyone. You answer a short **Elf Interview** about the person. Then the **Elf Council** (the Practical, Sentimental and Chaotic Elves) debates AI-generated gift ideas, and **Santa** gives the final verdict out loud.
 
-Built for the **[AI Sprouts Winter Hackathon](https://ai-sprouts-winter-hackathon.devpost.com/)** (Dec 12–13, 2026).
+Built for the **[AI Sprouts Winter Hackathon](https://ai-sprouts-winter-hackathon.devpost.com/)** (Dec 12–13, 2026)
 
-**▶ Play it:** https://gift-quest-alpha.vercel.app/ &nbsp;
+**▶ Live:** https://gift-quest-alpha.vercel.app/ &nbsp;
 
 ![Gift Quest title screen](docs/screenshots/title.png)
 
