@@ -71,7 +71,7 @@ Built for the **[AI Sprouts Winter Hackathon](https://ai-sprouts-winter-hackatho
 - 🧦 **Stockings:** save gifts for several people. They're stored in your browser, so no login is needed.
 - 🎵 **Music and sound effects:** an original 8-bit Jingle Bells loop that goes quiet while Santa talks, plus retro sounds. Each has its own on/off switch, and your choice is remembered.
 - ⌨️ **Keyboard friendly:** arrow keys, Enter and Space work throughout.
-- 🛟 **Never breaks the demo:** if the AI is slow or offline, backup elves step in.
+- 🛟 **Works even without AI:** if Gemini is slow, offline or out of quota, a built-in recommender takes over and still suggests gifts based on the interview answers.
 
 ---
 
@@ -82,7 +82,9 @@ flowchart LR
     A["🎄 Title"] -->|New quest| B["📝 Elf Interview<br/>4 questions"]
     A -->|Stockings| F
     B --> C["⏳ Elves thinking<br/>Gemini call"]
-    C --> D["🧝 Elf Council<br/>debate"]
+    C -->|AI replies| D["🧝 Elf Council<br/>debate"]
+    C -.->|AI unavailable| R["🛟 Offline recommender<br/>gift catalogue"]
+    R -.-> D
     D --> E["🎅 Santa's verdict<br/>+ voice"]
     E -->|Put in stocking| F["🧦 Stockings"]
     E -->|Rematch!| C
@@ -99,6 +101,28 @@ flowchart LR
 4. **Hear Santa** calls `/api/santa`, which uses **Gemini text-to-speech** to make Santa's voice. If that fails, the browser's built-in voice is used instead.
 
 The API key stays on the server and is never sent to the browser.
+
+### 🛟 Offline mode: the workshop recommender
+
+If Gemini can't answer, the game doesn't break. This can happen with no internet, a quota limit (`429`), a broken reply or a wait of more than 30 seconds. Instead, a **content-based recommender** that runs entirely in the browser picks gifts from a built-in catalogue of 68 gifts, using the player's own interview answers.
+
+Each gift in `src/data/catalog.ts` is tagged with the likes it suits, who it suits, its price and its style (practical, sentimental or chaotic). For every gift within budget, the recommender adds up a score:
+
+| Signal | Points |
+|---|---|
+| Each matching like (custom likes also match words in gift names) | +3 |
+| Suits who it's for (for example a Grandparent or a Teacher) | +2 |
+| Uses 50–100% of the budget | +2 |
+| Uses 25–50% of the budget | +1 |
+| Style matches the mood (Nice → sentimental, Naughty → chaotic) | +1 |
+
+Gifts over budget are never suggested. Then:
+1. Each elf champions the top-scoring gift in its own style.
+2. The elves debate using lines filled in with the real gifts, prices and likes.
+3. Santa makes a **weighted vote**. The elf matching the mood counts 1.5×, and Santa explains his choice, for example *"Grandma loves crosswords, and at ₹999 it fits your ₹1,500 pouch."*
+4. **Rematch!** still works offline. Gifts that were already shown are skipped.
+
+A small note shows on the council screen, *"Workshop elves (offline mode)"*, so it's always clear which answer you're seeing.
 
 ---
 
@@ -131,7 +155,7 @@ Create a file called `.env.local` in the project folder:
 ```env
 GEMINI_API_KEY=your-key-here
 # Optional:
-# GEMINI_MODEL=gemini-3.5-flash
+# GEMINI_MODEL=gemini-3.8-flash
 # SANTA_TTS_MODEL=gemini-3.8-flash-tts
 # SANTA_VOICE=Gacrux
 ```
@@ -166,7 +190,8 @@ public/
 src/
   screens/          Title, Quest (Elf Interview), Loading, Council, Verdict, Stockings
   components/       Stage (scales the game to any screen), Sprite, icons, toggles
-  lib/              askElves, santaVoice, music, sfx
+  data/             catalog.ts (offline gift catalogue), backup.ts (quick-load presets)
+  lib/              askElves, recommender (offline mode), santaVoice, music, sfx, stockingsStore
   App.tsx           screen flow and game state
 docs/screenshots/   images used in this README
 ```
