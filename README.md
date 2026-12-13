@@ -6,7 +6,7 @@ A cozy pixel-art Christmas game that finds the right gift for anyone. You answer
 
 Built for the **[AI Sprouts Winter Hackathon](https://ai-sprouts-winter-hackathon.devpost.com/)** (Dec 12–13, 2026).
 
-**▶ Play it:** https://gift-quest-alpha.vercel.app/ &nbsp;·&nbsp; **🎬 Demo video:** https://youtu.be/VIDEO
+**▶ Play it:** https://gift-quest-alpha.vercel.app/ &nbsp;·&nbsp; 
 
 ![Gift Quest title screen](docs/screenshots/title.png)
 
