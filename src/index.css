@@ -205,3 +205,26 @@ body {
 @keyframes twinkle { 50% { opacity: 0.2; } }
 
 input[type='range'] { accent-color: #FFD24A; }
+
+/* Pixel cursors: arrow everywhere, candy cane on anything clickable */
+html,
+body {
+  cursor: url('/cursors/cursor.png') 0 0, auto;
+}
+button:not(:disabled),
+a,
+label,
+select,
+[role='button'],
+.gbtn:not(:disabled),
+.chip {
+  cursor: url('/cursors/cursor-pointer.png') 0 0, pointer;
+}
+button:disabled {
+  cursor: url('/cursors/cursor.png') 0 0, not-allowed;
+}
+input[type='text'],
+input:not([type]),
+textarea {
+  cursor: text;
+}
