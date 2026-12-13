@@ -12,13 +12,45 @@ Built for the **[AI Sprouts Winter Hackathon](https://ai-sprouts-winter-hackatho
 
 ---
 
-## 📸 Screenshots
+<h2 align="center">🎄 A Peek Inside the North Pole</h2>
+<p align="center">
+  <i>Some snapshots from the elf recruitment experience</i>
+</p>
 
-| Elf Interview | Elf Council debate |
-|---|---|
-| ![Elf Interview](docs/screenshots/interview.png) | ![Elf Council](docs/screenshots/council.png) |
-| **Santa's verdict** | **Stockings (saved gifts)** |
-| ![Santa's verdict](docs/screenshots/verdict.png) | ![Stockings](docs/screenshots/stockings.png) |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <h3>🧝 Elf Interview</h3>
+      <img src="docs/screenshots/interview.png"
+           width="100%"
+           alt="Elf Interview"/>
+      <sub>Meet the elves and put them to the test.</sub>
+    </td>
+    <td align="center" width="50%">
+      <h3>⚖️ Elf Council Debate</h3>
+      <img src="docs/screenshots/council.png"
+           width="100%"
+           alt="Elf Council Debate"/>
+      <sub>Where the North Pole's biggest decisions happen.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <h3>🎅 Santa's Verdict</h3>
+      <img src="docs/screenshots/verdict.png"
+           width="100%"
+           alt="Santa's Verdict"/>
+      <sub>The final judgment is in.</sub>
+    </td>
+    <td align="center" width="50%">
+      <h3>🎁 Stockings</h3>
+      <img src="docs/screenshots/stockings.png"
+           width="100%"
+           alt="Saved Gifts in Stockings"/>
+      <sub>All your saved gifts, tucked away.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
