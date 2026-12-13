@@ -59,7 +59,7 @@ function TitleScreen({ sfx, toggleSfx, music, toggleMusic, onStart, onList }: Pr
             </button>
           </nav>
           <span className="bg-[#2B1B17]/75 px-3 py-1.5 text-[17px]">
-            ↑ ↓ choose · ENTER select · made by [TEAM NAME]
+            ↑ ↓ choose · ENTER select · made by TEAM EUNOVA
           </span>
         </div>
       </div>
